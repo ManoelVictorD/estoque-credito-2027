@@ -1,0 +1,34 @@
+# Dependências e build
+node_modules/
+dist/
+dist-electron/
+release/
+coverage/
+*.tsbuildinfo
+
+# Dados locais da empresa: NUNCA entram no repo (inventário e créditos
+# vivem só na máquina da empresa; é dado financeiro).
+estoque-credito-2027-estado.json
+estoque-credito-2027-data/
+
+# SO / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Elevação onda 8 (artefatos gerados)
+.stryker-tmp/
+
+# higiene elevação ESP-17
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
