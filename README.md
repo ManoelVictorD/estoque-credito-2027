@@ -1,5 +1,7 @@
 # Estoque e Crédito 2027
 
+![Tela inicial em desktop, baseline visual versionada](tests/visual/baseline-desktop.png)
+
 Fechamento de estoques e créditos acumulados de PIS/Cofins na virada
 para a CBS em 01/01/2027 (alíquota-padrão de 10,4%, Resolução do
 Senado 61/2026). Aplicativo desktop 100% local, gratuito e em pt-BR,

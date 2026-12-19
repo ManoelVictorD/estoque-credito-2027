@@ -1,28 +1,27 @@
-# Especialistas (ESP-01 a ESP-21)
+# Especialistas por disciplina: estoque-credito-2027 (ESP-01 a ESP-21)
 
-Parecer de nascimento em 19/12/2026, um especialista por disciplina,
-com evidência no repositório. N/A só por superfície inexistente.
+Parecer de nascimento em 19/12/2026, um especialista por disciplina, com evidência no repositório. Numeração conferida contra o ROSTER oficial em 19/12/2026, na passada ESP-01 a ESP-07: cada código abaixo é o departamento do ROSTER, sem disciplina inventada. N/A só por superfície inexistente, com o motivo na linha.
 
 | Código | Disciplina | Veredito | Evidência |
 |---|---|---|---|
-| ESP-01 | Produto | PASSA | dor, regra e ressalva contábil no README e na interface |
-| ESP-02 | UX e design | PASSA | identidade de almoxarifado, estados completos, QA visual |
-| ESP-03 | Frontend | PASSA | React tipado, sem HTML interno, UI até 500 linhas |
-| ESP-04 | Desktop Electron | PASSA | isolamento, preload mínimo, estado 0600 atômico |
-| ESP-05 | Backend | PASSA | N/A: sem servidor por desenho, núcleo local puro |
-| ESP-06 | Dados e modelagem | PASSA | centavos inteiros, bp, dicionário de dados |
-| ESP-07 | Fiscal e contábil | PASSA | regra por regime e prova, fonte e validade, conferência exigida |
-| ESP-08 | Segurança de aplicação | PASSA | CSP, Zod, parse estrito, frame-buster |
-| ESP-09 | Privacidade e LGPD | PASSA | zero rede, cofre local, minimização |
-| ESP-10 | Testes | PASSA | unidade, componente, fuzz, mutação, visual, axe |
-| ESP-11 | Acessibilidade | PASSA | axe, foco, contraste, reduced-motion |
-| ESP-12 | Performance | PASSA | budget medido e ratchet |
-| ESP-13 | DevOps e CI | PASSA | workflows por SHA, permissões mínimas, timeout |
-| ESP-14 | Supply chain | PASSA | lockfile, SBOM, Dependabot com cooldown, Socket |
-| ESP-15 | Observabilidade | PASSA | uptime da demo e console silencioso |
-| ESP-16 | Documentação | PASSA | README, threat model, matriz, ADR, arsenal |
-| ESP-17 | Acessibilidade de conteúdo | PASSA | pt-BR direto, termo explicado na tela |
-| ESP-18 | Responsivo | PASSA | viewports desktop, tablet e celular sem overflow |
-| ESP-19 | Confiabilidade | PASSA | quarentena de estado, rollback documentado |
-| ESP-20 | Governança | PASSA | CODEOWNERS completo e branch protection |
-| ESP-21 | Incidente | PASSA | resposta documentada e canal privado |
+| ESP-01 | Produto/requisitos | PASSA | dor, regra por regime e ressalva contábil no README, em `docs/PRODUTO.md` e na interface, fonte e validade conferidas com frescor executável |
+| ESP-02 | Arquitetura de software | PASSA | núcleo local puro em `src/lib`, decisão em `docs/architecture.md` e `docs/adr/0001-registro-de-decisoes.md`, quarentena de estado |
+| ESP-03 | UX/UI/design system | PASSA | identidade de almoxarifado com tokens em `docs/DESIGN.md`, estados completos, QA visual nos três viewports |
+| ESP-04 | Front-end | PASSA | React tipado, sem HTML interno, CSP restritiva, console silencioso, UI até 500 linhas |
+| ESP-05 | Back-end/API | N/A | sem servidor por desenho: superfície inexistente, núcleo local puro e zero rede |
+| ESP-06 | Dados/BI | PASSA | centavos inteiros, pontos-base, dicionário em `docs/DICIONARIO-DE-DADOS.md` e frescor da regra fiscal |
+| ESP-07 | Mobile/PWA | PASSA | demo web responsiva em tablet e celular sem overflow, safe-area e alvo de toque conferidos; app nativo e PWA instalável N/A em `docs/MOBILE.md`, produto principal é o desktop local |
+| ESP-08 | Desktop | PASSA | Electron com isolamento, preload mínimo, estado 0600 atômico, molde em `docs/DESKTOP.md` |
+| ESP-09 | IoT/embarcados | N/A | sem firmware nem hardware: superfície inexistente |
+| ESP-10 | Cloud/DevOps/SRE | PASSA | workflows por SHA com actions.lock, permissões mínimas, timeout, SLO em `docs/SLO.md` e rollback em `docs/ROLLBACK.md` |
+| ESP-11 | Segurança ofensiva | PASSA | fuzz e testes adversariais na suite, canário A49, `docs/TESTE-ADVERSARIO.md` |
+| ESP-12 | Segurança defensiva/AppSec | PASSA | CSP, Zod, parse estrito, frame-buster, ZAP com fail_action e regras documentadas, scanners no CI |
+| ESP-13 | Privacidade/LGPD/governança de IA Aplicada | PASSA | zero rede, cofre local, minimização e `PRIVACY.md` |
+| ESP-14 | QA/testes | PASSA | unidade, componente, fuzz, mutação, visual e axe, matriz em `docs/MATRIZ-TESTES.md` |
+| ESP-15 | Performance | PASSA | budget medido e ratchet executável no CI |
+| ESP-16 | Acessibilidade | PASSA | axe, skip link com âncora para o conteúdo, foco visível, contraste, reduced-motion e teclado em `scripts/teclado-check.mjs` |
+| ESP-17 | Código limpo/higiene | PASSA | lint, typecheck, format-check e pt-BR direto com termo explicado na tela |
+| ESP-18 | Documentação/DX | PASSA | README com screenshot, threat model, matriz, ADR e arsenal |
+| ESP-19 | Release/supply chain | PASSA | lockfile, SBOM, Dependabot com cooldown, Socket e release fechada em `.github/workflows/release.yml` |
+| ESP-20 | Observabilidade/incidente | PASSA | uptime da demo, console silencioso, SLO e resposta a incidente documentada com canal privado |
+| ESP-21 | Dados/ML/IA Aplicada | N/A | sem modelo nem ML real: superfície inexistente |

@@ -27,7 +27,7 @@ for (const css of ['elevacao-a11y.css', 'dist/elevacao-a11y.css', 'docs/elevacao
   if (texto !== null) html += texto;
 }
 const erros = [];
-if (!html.includes('skip-link')) erros.push('sem skip link');
+if (!/<a[^>]+class="[^"]*skip-link/.test(html)) erros.push('sem ancora skip link');
 if (!html.includes(':focus-visible')) erros.push('sem foco visivel');
 if (!html.includes('prefers-reduced-motion')) erros.push('sem movimento reduzido');
 const focaveis = [...html.matchAll(/<(a|button|input|select|textarea)\b[^>]*>/gi)]
