@@ -8,7 +8,7 @@
 // visual acima do teto em qualquer viewport.
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
-import { closeSync, existsSync, fstatSync, mkdirSync, openSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { closeSync, fstatSync, mkdirSync, openSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { extname, join, normalize } from "node:path";
 
@@ -36,22 +36,31 @@ const { chromium } = requireFrom("playwright-core");
 const { PNG } = requireFrom("pngjs");
 const axePath = requireFrom.resolve("axe-core/axe.min.js");
 
+// Sem TOCTOU (js/file-system-race): abre e confere o descritor.
+function ehArquivo(caminho) {
+  let fd;
+  try { fd = openSync(caminho, "r"); return fstatSync(fd).isFile(); }
+  catch { return false; }
+  finally { if (fd !== undefined) closeSync(fd); }
+}
 function findChrome() {
-  if (process.env.CHROME_PATH && existsSync(process.env.CHROME_PATH)) return process.env.CHROME_PATH;
-  if (process.env.CHROMIUM_EXECUTABLE && existsSync(process.env.CHROMIUM_EXECUTABLE)) return process.env.CHROMIUM_EXECUTABLE;
+  if (process.env.CHROME_PATH && ehArquivo(process.env.CHROME_PATH)) return process.env.CHROME_PATH;
+  if (process.env.CHROMIUM_EXECUTABLE && ehArquivo(process.env.CHROMIUM_EXECUTABLE)) return process.env.CHROMIUM_EXECUTABLE;
   const cache = join(homedir(), ".cache", "ms-playwright");
-  if (existsSync(cache)) {
-    for (const entry of readdirSync(cache).sort().reverse()) {
+  let entradas = [];
+  try { entradas = readdirSync(cache).sort().reverse(); } catch { entradas = []; }
+  {
+    for (const entry of entradas) {
       for (const rel of ["chrome-headless-shell-linux64/chrome-headless-shell", "chrome-linux/chrome", "chrome-linux64/chrome"]) {
         const candidate = join(cache, entry, rel);
-        if (existsSync(candidate)) return candidate;
+        if (ehArquivo(candidate)) return candidate;
       }
     }
   }
   for (const name of ["google-chrome-stable", "google-chrome", "chromium", "chromium-browser"]) {
     for (const dir of (process.env.PATH || "").split(":")) {
       const candidate = join(dir, name);
-      if (existsSync(candidate)) return candidate;
+      if (ehArquivo(candidate)) return candidate;
     }
   }
   throw new Error("Chromium não encontrado (CHROME_PATH, cache do Playwright ou PATH).");

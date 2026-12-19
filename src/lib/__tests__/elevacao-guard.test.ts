@@ -1,12 +1,25 @@
-import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { closeSync, fstatSync, mkdtempSync, openSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 function arquivos(dir: string): string[] {
-  return readdirSync(dir).flatMap((nome) => {
-    const caminho = join(dir, nome);
-    return statSync(caminho).isDirectory() ? arquivos(caminho) : [caminho];
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entrada) => {
+    const caminho = join(dir, entrada.name);
+    return entrada.isDirectory() ? arquivos(caminho) : [caminho];
   });
+}
+
+// Leitura sem TOCTOU (js/file-system-race): descritor único.
+function lerArquivo(caminho: string): string {
+  const fd = openSync(caminho, 'r');
+  try {
+    expect(fstatSync(fd).isFile(), caminho).toBe(true);
+    return readFileSync(fd, 'utf8');
+  } finally {
+    closeSync(fd);
+  }
 }
 
 const fontes = arquivos('src').filter((f) => /\.(ts|tsx|css)$/.test(f) && !f.includes('__tests__'));
@@ -14,20 +27,20 @@ const fontes = arquivos('src').filter((f) => /\.(ts|tsx|css)$/.test(f) && !f.inc
 describe('guardas de elevação (piso 694 + design)', () => {
   it('sem innerHTML/outerHTML/document.write/dangerouslySetInnerHTML', () => {
     for (const arquivo of fontes) {
-      const conteudo = readFileSync(arquivo, 'utf8');
+      const conteudo = lerArquivo(arquivo);
       expect(conteudo, arquivo).not.toMatch(/innerHTML|outerHTML|document\.write|dangerouslySetInnerHTML/);
     }
   });
 
   it('arquivo de UI com no máximo 800 linhas (ideal 500)', () => {
     for (const arquivo of fontes.filter((f) => f.endsWith('.tsx'))) {
-      const linhas = readFileSync(arquivo, 'utf8').split('\n').length;
+      const linhas = lerArquivo(arquivo).split('\n').length;
       expect(linhas, arquivo).toBeLessThanOrEqual(800);
     }
   });
 
   it('identidade própria: tokens de almoxarifado garrafa/mostarda, nunca paleta Armadaine', () => {
-    const css = readFileSync('src/index.css', 'utf8');
+    const css = lerArquivo('src/index.css');
     expect(css).toContain('--fundo: #eef0e6');
     expect(css).toContain('--garrafa: #1f4d3a'); expect(css).toContain('--mostarda: #c98a12');
     expect(css).toContain('--carimbo: #9c2b1e');
@@ -38,7 +51,36 @@ describe('guardas de elevação (piso 694 + design)', () => {
 
   it('sem console no código de produção (console silencioso A39)', () => {
     for (const arquivo of fontes.filter((f) => /\.(ts|tsx)$/.test(f))) {
-      expect(readFileSync(arquivo, 'utf8'), arquivo).not.toMatch(/console\.(log|info|warn|error|debug)/);
+      expect(lerArquivo(arquivo), arquivo).not.toMatch(/console\.(log|info|warn|error|debug)/);
+    }
+  });
+});
+
+describe('regressão js/file-system-race (alerta CodeQL #6)', () => {
+  it('scripts leem por descritor único: openSync + fstatSync + readFileSync(fd), sem stat/exists pelo caminho', () => {
+    for (const script of arquivos('scripts').filter((f) => f.endsWith('.mjs'))) {
+      const conteudo = lerArquivo(script);
+      expect(conteudo, script).not.toMatch(/(^|[^f])statSync\(|existsSync\(/);
+    }
+    for (const script of ['scripts/format-check.mjs', 'scripts/lint-real.mjs', 'scripts/teclado-check.mjs']) {
+      const conteudo = lerArquivo(script);
+      expect(conteudo, script).toContain('openSync(caminho');
+      expect(conteudo, script).toContain('fstatSync(fd)');
+      expect(conteudo, script).toContain('readFileSync(fd');
+    }
+  });
+
+  it('format-check reprova espaço no fim e aprova arquivo limpo (funcional)', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'format-check-'));
+    const script = resolve('scripts/format-check.mjs');
+    try {
+      writeFileSync(join(dir, 'limpo.md'), 'texto limpo\n');
+      const ok = execFileSync(process.execPath, [script], { cwd: dir, encoding: 'utf8' });
+      expect(ok).toContain('format ok: 1 arquivos');
+      writeFileSync(join(dir, 'sujo.md'), 'texto com espaco \n');
+      expect(() => execFileSync(process.execPath, [script], { cwd: dir, stdio: 'pipe' })).toThrow();
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
     }
   });
 });

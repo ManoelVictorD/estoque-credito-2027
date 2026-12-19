@@ -42,3 +42,5 @@ Improbabilidade nunca é o motivo.
 URL-armadilha plantada no nascimento em 19/12/2026 (nunca acessada;
 acesso dispara alerta ao mantenedor): https://9lqncrq02zdzw7ads7pr7paso.canarytokens.com/
 A trava `canary-trava` confere a presença nos dois arquivos sem acessar.
+
+Testes por camada (matriz A65): `docs/MATRIZ-TESTES.md`, incluindo a camada de concorrência e race com leitura por descritor único (correção do alerta CodeQL `js/file-system-race` em 19/12/2026).

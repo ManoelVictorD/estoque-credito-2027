@@ -11,7 +11,7 @@
  * Uso: node scripts/console-check.mjs <url> [timeoutMs]
  */
 import { chromium } from 'playwright-core';
-import { existsSync, readdirSync } from 'node:fs';
+import { closeSync, fstatSync, openSync, readdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
@@ -44,7 +44,14 @@ function findChromium() {
   for (const p of ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser']) {
     candidates.push(p);
   }
-  return candidates.find((p) => p && existsSync(p)) ?? null;
+  // Sem TOCTOU (js/file-system-race): abre e confere o descritor.
+  const ehArquivo = (caminho) => {
+    let fd;
+    try { fd = openSync(caminho, 'r'); return fstatSync(fd).isFile(); }
+    catch { return false; }
+    finally { if (fd !== undefined) closeSync(fd); }
+  };
+  return candidates.find((p) => p && ehArquivo(p)) ?? null;
 }
 
 const executablePath = findChromium();

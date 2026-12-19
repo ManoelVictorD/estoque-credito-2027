@@ -45,6 +45,18 @@ npm run test:coverage
 npm run build
 ```
 
+## Testes e matriz de camadas (A65)
+
+A matriz de testes por camada (A65) está em `docs/MATRIZ-TESTES.md`:
+40 camadas com ferramenta real e comando, N/A só por superfície
+inexistente e GAP nomeado com dono e prazo. Resumo executável:
+`npm test` (unidade, componente, fuzz e propriedades, guardas de
+elevação e regressão do alerta `js/file-system-race`, estados de UI
+carregando, vazio e erro), `npm run test:coverage` com thresholds
+ratchet, `npm run test:ui-elevacao` (axe, regressão visual em 3
+viewports, budget de performance) e `npm run console-check` contra a
+demo construída (console silencioso, zero rede externa).
+
 ## Segurança e privacidade
 
 Sem servidor, conta, telemetria ou rede no app (CSP

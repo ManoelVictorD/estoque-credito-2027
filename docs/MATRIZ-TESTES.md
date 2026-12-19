@@ -43,11 +43,16 @@ AUD-01 a AUD-09 (`docs/AUDITORIA-NASCIMENTO.md`).
 | 32 | innerHTML | Zero em `src/`; guarda de teste reprova HTML interno e document.write |
 | 33 | Monolito de UI | App.tsx até 500 linhas; guarda reprova UI acima de 800 |
 | 34 | Design/personalidade | Tokens de almoxarifado e grade de prateleira; teste reprova paleta Armadaine e modelo |
-| 35 | Estados de UI | Carregando, vazio, erro, sucesso, vencido, foco, reduced-motion e impressão |
+| 35 | Estados de UI | Carregando (skeleton com `role=status` e `aria-busy`, testado com IPC pendente em `src/components/__tests__/App.test.tsx`), vazio, erro, sucesso, vencido, foco, reduced-motion e impressão |
 | 36 | Golden/diferencial | Crédito conferido contra cálculo manual: estoque de R$ 10.000,00 credita R$ 925,00 a 9,25% |
-| 37 | Concorrência/race | Escrita atômica exclusiva com fsync e rename; leitura por descritor único |
+| 37 | Concorrência/race | Escrita atômica exclusiva com fsync e rename; leitura por descritor único (`openSync` + `fstatSync` + `readFileSync(fd)`) em Electron e nos scripts, sem `statSync`/`existsSync` pelo caminho; regressão funcional e guarda em `src/lib/__tests__/elevacao-guard.test.ts` (alerta CodeQL `js/file-system-race` #6 corrigido em 19/12/2026) |
 | 38 | Proveniência | Actions por SHA com `actions.lock`, SBOM, Scorecard, zizmor, dependency-review |
 | 39 | Rollback | Quarentena do estado e artefato de release; GAP: drill de restore, dono Pôti, prazo 2026-12-26 |
 | 40 | Docs executáveis | Comandos do README são os scripts reais do package.json |
 
 GAP nomeado não é conformidade: cada GAP tem dono e prazo.
+
+Correção de 19/12/2026 (auditoria recorrente do lote): alerta CodeQL
+`js/file-system-race` #6 fechado pelo padrão de descritor único nos
+scripts, estado carregando provado por teste de componente com IPC
+pendente e esta matriz referenciada no README e no THREAT-MODEL.

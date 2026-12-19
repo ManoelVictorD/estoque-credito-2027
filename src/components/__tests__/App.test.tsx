@@ -177,3 +177,31 @@ describe('App: fluxos completos', () => {
     expect(screen.queryByText(/ESTOQUE E CRÉDITO 2027: relatório/)).not.toBeInTheDocument();
   });
 });
+
+describe('App: estado carregando (A95/F75)', () => {
+  it('mostra skeleton carregando com aria-busy enquanto o estado salvo não chega, depois revela o inventário', async () => {
+    const { estadoExemplo } = await import('../../lib/core');
+    let resolver: (valor: unknown) => void = () => {};
+    const pendente = new Promise<unknown>((res) => { resolver = res; });
+    window.estoqueCredito = {
+      carregarEstado: () => pendente,
+      salvarEstado: async () => true,
+      infoApp: async () => ({ version: '1.0.0', platform: 'linux' }),
+    };
+    try {
+      const { container } = render(<App />);
+      // loading state: skeleton visível, status anunciado, grade oculta
+      expect(screen.getByRole('status', { name: /Carregando o inventário salvo/ })).toBeInTheDocument();
+      expect(screen.getByText(/Carregando o inventário salvo/)).toBeInTheDocument();
+      expect(container.querySelector('main')).toHaveAttribute('aria-busy', 'true');
+      expect(container.querySelectorAll('.esqueleto-cartao')).toHaveLength(3);
+      expect(screen.queryByLabelText('Empresa')).not.toBeInTheDocument();
+      resolver({ ...estadoExemplo(), empresa: 'Empresa do disco' });
+      await waitFor(() => expect(screen.getByLabelText('Empresa')).toHaveValue('Empresa do disco'));
+      expect(screen.queryByText(/Carregando o inventário salvo/)).not.toBeInTheDocument();
+      expect(container.querySelector('main')).toHaveAttribute('aria-busy', 'false');
+    } finally {
+      delete window.estoqueCredito;
+    }
+  });
+});

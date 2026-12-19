@@ -243,10 +243,10 @@ export default function App() {
                   onChange={(e) => mudarItem(i, { descricao: e.target.value })} />
               </div>
               <div className="dupla">
-                <CampoReais key={item.custoUnitarioCentavos} id={`custo-${item.id}`}
+                <CampoReais key={`${item.id}-custoUnitarioCentavos-${item.custoUnitarioCentavos}`} id={`custo-${item.id}`}
                   rotulo="Custo unitário (R$)" centavos={item.custoUnitarioCentavos}
                   aoMudar={(v) => mudarItem(i, { custoUnitarioCentavos: v })} />
-                <CampoReais key={item.creditoAcumuladoCentavos} id={`cred-${item.id}`}
+                <CampoReais key={`${item.id}-creditoAcumuladoCentavos-${item.creditoAcumuladoCentavos}`} id={`cred-${item.id}`}
                   rotulo="Crédito acumulado (R$)" centavos={item.creditoAcumuladoCentavos}
                   aoMudar={(v) => mudarItem(i, { creditoAcumuladoCentavos: v })} />
               </div>
@@ -372,19 +372,19 @@ export default function App() {
         <section className="cartao" aria-labelledby="titulo-parametros">
           <h2 id="titulo-parametros">Parâmetros com fonte e data</h2>
           <div className="dupla">
-            <CampoPercentual key={estado.parametros.cbsBp} id="cbs" rotulo="CBS" bp={estado.parametros.cbsBp}
+            <CampoPercentual key={`cbsBp-${estado.parametros.cbsBp}`} id="cbs" rotulo="CBS" bp={estado.parametros.cbsBp}
               aoMudar={(v) => mudarParam('cbsBp', v)} ajuda="Alíquota-padrão de 10,4% (Resolução do Senado 61/2026)." />
-            <CampoPercentual key={estado.parametros.aproveitamentoBp} id="aproveitamento"
+            <CampoPercentual key={`aproveitamentoBp-${estado.parametros.aproveitamentoBp}`} id="aproveitamento"
               rotulo="Aproveitamento do crédito" bp={estado.parametros.aproveitamentoBp}
               aoMudar={(v) => mudarParam('aproveitamentoBp', v)} />
           </div>
           <div className="dupla">
-            <CampoPercentual key={estado.parametros.pisBp} id="pis" rotulo="PIS não cumulativo" bp={estado.parametros.pisBp}
+            <CampoPercentual key={`pisBp-${estado.parametros.pisBp}`} id="pis" rotulo="PIS não cumulativo" bp={estado.parametros.pisBp}
               aoMudar={(v) => mudarParam('pisBp', v)} />
-            <CampoPercentual key={estado.parametros.cofinsBp} id="cofins" rotulo="Cofins não cumulativa" bp={estado.parametros.cofinsBp}
+            <CampoPercentual key={`cofinsBp-${estado.parametros.cofinsBp}`} id="cofins" rotulo="Cofins não cumulativa" bp={estado.parametros.cofinsBp}
               aoMudar={(v) => mudarParam('cofinsBp', v)} />
           </div>
-          <CampoPercentual key={estado.parametros.margemVendaBp} id="margem" rotulo="Margem de venda do estoque"
+          <CampoPercentual key={`margemVendaBp-${estado.parametros.margemVendaBp}`} id="margem" rotulo="Margem de venda do estoque"
             bp={estado.parametros.margemVendaBp} aoMudar={(v) => mudarParam('margemVendaBp', v)}
             ajuda="Usada só para estimar o débito de CBS na venda do estoque." />
           <div className="campo">
