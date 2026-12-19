@@ -26,8 +26,13 @@ describe('cofre: degradação sem IndexedDB', () => {
 
 describe('cofre: chave do aparelho no IndexedDB', () => {
   it('cifra, persiste a chave e decifra de volta', async () => {
-    // @ts-expect-error: tipos do fake-indexeddb/auto não resolvem via exports
-    await import('fake-indexeddb/auto');
+    const fake = await import('fake-indexeddb');
+    Object.defineProperty(globalThis, 'indexedDB', {
+      value: fake.indexedDB, configurable: true,
+    });
+    Object.defineProperty(globalThis, 'IDBKeyRange', {
+      value: fake.IDBKeyRange, configurable: true,
+    });
     const salvo = await cifrarTexto('{"empresa":"Segredo"}', 'cofre-teste-idb');
     expect(ehCifrado(salvo)).toBe(true);
     expect(salvo).not.toContain('Segredo');

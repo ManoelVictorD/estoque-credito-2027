@@ -46,11 +46,11 @@ export async function decifrarComChave(chave: CryptoKey, bruto: string): Promise
 
 function chaveDoAparelho(dbNome: string): Promise<CryptoKey> {
   return new Promise((resolve, reject) => {
-    if (typeof indexedDB === 'undefined' || !crypto?.subtle) {
+    if (typeof globalThis.indexedDB === 'undefined' || !crypto?.subtle) {
       reject(new Error('WebCrypto/IndexedDB indisponível'));
       return;
     }
-    const req = indexedDB.open(dbNome, 1);
+    const req = globalThis.indexedDB.open(dbNome, 1);
     req.onupgradeneeded = () => req.result.createObjectStore('chaves');
     req.onerror = () => reject(req.error ?? new Error('IndexedDB falhou'));
     req.onsuccess = () => {
@@ -58,15 +58,19 @@ function chaveDoAparelho(dbNome: string): Promise<CryptoKey> {
       const tx = db.transaction('chaves', 'readwrite');
       const store = tx.objectStore('chaves');
       const get = store.get('principal');
-      get.onsuccess = async () => {
+      get.onsuccess = () => {
         if (get.result) { resolve(get.result); return; }
-        try {
-          const chave = await crypto.subtle.generateKey(
-            { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
-          store.put(chave as unknown as IDBValidKey, 'principal');
-          tx.oncomplete = () => resolve(chave);
-          tx.onerror = () => reject(tx.error ?? new Error('IndexedDB falhou'));
-        } catch (e) { reject(e); }
+        // Gerar a chave fora da transação: aguardar WebCrypto com a
+        // transação aberta a desativa (TransactionInactiveError) e o
+        // put seguinte falha, degradando o cofre para texto claro.
+        crypto.subtle.generateKey(
+          { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt'],
+        ).then((chave) => {
+          const tx2 = db.transaction('chaves', 'readwrite');
+          tx2.objectStore('chaves').put(chave as unknown as IDBValidKey, 'principal');
+          tx2.oncomplete = () => resolve(chave);
+          tx2.onerror = () => reject(tx2.error ?? new Error('IndexedDB falhou'));
+        }).catch(reject);
       };
       get.onerror = () => reject(get.error ?? new Error('IndexedDB falhou'));
     };
