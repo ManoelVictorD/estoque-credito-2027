@@ -11,7 +11,7 @@ Parecer de nascimento em 19/12/2026, um especialista por disciplina, com evidên
 | ESP-05 | Back-end/API | N/A | sem servidor por desenho: superfície inexistente, núcleo local puro e zero rede |
 | ESP-06 | Dados/BI | PASSA | centavos inteiros, pontos-base, dicionário em `docs/DICIONARIO-DE-DADOS.md` e frescor da regra fiscal |
 | ESP-07 | Mobile/PWA | PASSA | demo web responsiva em tablet e celular sem overflow, safe-area e alvo de toque conferidos; app nativo e PWA instalável N/A em `docs/MOBILE.md`, produto principal é o desktop local |
-| ESP-08 | Desktop | PASSA | Electron com isolamento, preload mínimo, estado 0600 atômico, molde em `docs/DESKTOP.md` |
+| ESP-08 | Desktop | PASSA com abertos nomeados | Permissão negada por padrão, IPC por remetente e esquema (A159) com teste, fuses no empacotamento e atualização por Releases do GitHub aplicados em 2026-12-21; assinatura de código e matriz Windows/macOS seguem abertos nomeados em `docs/DESKTOP.md` |
 | ESP-09 | IoT/embarcados | N/A | sem firmware nem hardware: superfície inexistente |
 | ESP-10 | Cloud/DevOps/SRE | PASSA | workflows por SHA com actions.lock, permissões mínimas, timeout, SLO em `docs/SLO.md` e rollback em `docs/ROLLBACK.md` |
 | ESP-11 | Segurança ofensiva | PASSA | fuzz e testes adversariais na suite, canário A49, `docs/TESTE-ADVERSARIO.md` |
@@ -25,3 +25,19 @@ Parecer de nascimento em 19/12/2026, um especialista por disciplina, com evidên
 | ESP-19 | Release/supply chain | PASSA | lockfile, SBOM, Dependabot com cooldown, Socket e release fechada em `.github/workflows/release.yml` |
 | ESP-20 | Observabilidade/incidente | PASSA | uptime da demo, console silencioso, SLO e resposta a incidente documentada com canal privado |
 | ESP-21 | Dados/ML/IA Aplicada | N/A | sem modelo nem ML real: superfície inexistente |
+
+## Passada ESP-08 em 2026-12-21 (frente D, especialistas ESP-08 a ESP-14)
+
+Aplicado no commit desta passada, que é o novo HEAD ao publicar:
+permissão de plataforma negada por padrão com nenhuma permissão
+necessária nomeada; validação do remetente de todo canal IPC
+(quadro principal, URL própria exata, janela principal, argumento
+por esquema) com teste automatizado chamando o canal de origem
+estranha, de quadro embutido e com argumento fora do esquema;
+fuses do Electron no empacotamento pelo electron-builder;
+atualização pelo electron-updater nas Releases do GitHub, com o
+workflow de release publicando AppImage, deb, latest-linux.yml e
+SBOM. Segue aberto nomeado, sem fingir: assinatura de código (não
+há certificado; no Linux o AppImage confere o sha512 do
+latest-linux.yml por HTTPS e o deb é manual) e alvo e matriz
+Windows/macOS no CI. Detalhe e prova em `docs/DESKTOP.md`.

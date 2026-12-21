@@ -4,7 +4,7 @@
 
 Fechamento de estoques e créditos acumulados de PIS/Cofins na virada
 para a CBS em 01/01/2027 (alíquota-padrão de 10,4%, Resolução do
-Senado 61/2026). Aplicativo desktop 100% local, gratuito e em pt-BR,
+Senado 61/2026). Aplicativo desktop local, gratuito e em pt-BR,
 com demo web do mesmo núcleo: nenhum dado sai da máquina.
 
 Demo: https://manoelvictord.github.io/estoque-credito-2027/
@@ -61,8 +61,9 @@ demo construída (console silencioso, zero rede externa).
 
 ## Segurança e privacidade
 
-Sem servidor, conta, telemetria ou rede no app (CSP
-`connect-src 'none'`). Estado local validado com Zod no processo
+Sem servidor, conta ou telemetria. A única rede do app empacotado
+é a checagem de atualização nas Releases do GitHub, sem dado do
+estado (CSP `connect-src 'none'` no renderer). Estado local validado com Zod no processo
 principal do Electron, escrita atômica 0600 e cofre AES-GCM na demo
 web. Modelo de ameaças em `THREAT-MODEL.md`, privacidade em
 `PRIVACY.md`, resposta a incidente em `docs/INCIDENT-RESPONSE.md`.
