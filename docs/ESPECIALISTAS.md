@@ -11,7 +11,7 @@ Parecer de nascimento em 19/12/2026, um especialista por disciplina, com evidên
 | ESP-05 | Back-end/API | N/A | sem servidor por desenho: superfície inexistente, núcleo local puro e zero rede |
 | ESP-06 | Dados/BI | PASSA | centavos inteiros, pontos-base, dicionário em `docs/DICIONARIO-DE-DADOS.md` e frescor da regra fiscal |
 | ESP-07 | Mobile/PWA | PASSA | demo web responsiva em tablet e celular sem overflow, safe-area e alvo de toque conferidos; app nativo e PWA instalável N/A em `docs/MOBILE.md`, produto principal é o desktop local |
-| ESP-08 | Desktop | PARCIAL | Permissão negada por padrão, IPC por remetente e esquema (A159) com teste, fuses no empacotamento e atualização por Releases do GitHub aplicados e verificados em 2026-12-21; abertos de núcleo nomeados: assinatura de código ausente nos instaladores e no updater (só sha512 do AppImage Linux por HTTPS), matriz Windows/macOS no CI inexistente, privilégio extra de `file://` ainda ligado até migrar a interface para protocolo próprio; dono: passadas ESP-08 dos especialistas; prazo de revisão e de fechamento do que não depender de certificado: 2026-12-28, com reavaliação registrada nessa data do que depender de certificado; detalhe em `docs/DESKTOP.md` |
+| ESP-08 | Desktop | PASSA no gratuito integral; NÃO PASSA só no pago nomeado | Protocolo próprio `estoquecredito2027app://` com fuse de privilégio `file://` desligado provado no binário, permissão negada por padrão, IPC por remetente e esquema (A159) com teste, fuses completos, matriz Windows/macOS/Linux com build e fumaça no CI, updater por Releases com sha512, release com SHA256SUMS + assinatura cosign keyless verificada + SBOM por SO e macOS ad-hoc, tudo aplicado e verificado em 2026-12-21; impossível sem pagar, nomeado com fonte em `docs/DESKTOP.md`: Authenticode Windows (certificado pago; rota gratuita SignPath Foundation exige aplicação do mantenedor) e Developer ID + notarização macOS (Apple Developer Program, US$ 99/ano) |
 | ESP-09 | IoT/embarcados | N/A | sem firmware nem hardware: superfície inexistente |
 | ESP-10 | Cloud/DevOps/SRE | PASSA | workflows por SHA com actions.lock, permissões mínimas, timeout, SLO em `docs/SLO.md` e rollback em `docs/ROLLBACK.md` |
 | ESP-11 | Segurança ofensiva | PASSA | fuzz e testes adversariais na suite, canário A49, `docs/TESTE-ADVERSARIO.md` |
@@ -45,3 +45,16 @@ Windows/macOS no CI. Detalhe e prova em `docs/DESKTOP.md`.
 ## Correção de rótulo em 2026-12-21 (verificação cética independente)
 
 O veredito ESP-08 sai de "PASSA com abertos nomeados" para PARCIAL: permissão e IPC estão aplicados e verificados, mas assinatura de código, matriz Windows/macOS e o privilégio extra de `file://` são núcleo de desktop e seguem abertos nomeados na linha do ESP-08 acima, com dono (passadas ESP-08 dos especialistas) e prazo (2026-12-28). Nenhum código foi alterado nesta correção, só o rótulo honesto.
+
+## Resolução integral ESP-08 em 2026-12-21
+
+Ordem de Manoel: tudo integral, nada pela metade, gratuito sempre.
+Fechado nesta passada: interface por protocolo próprio
+`estoquecredito2027app://` com o fuse de privilégio extra de `file://`
+desligado e provado no binário empacotado nos 3 SOs, matriz
+Windows/macOS/Linux de build e fumaça no CI, alvos NSIS/portable,
+dmg/zip e AppImage/deb, release com SHA256SUMS, assinatura cosign
+keyless verificada, SBOM por SO e proveniência, macOS com
+assinatura ad-hoc. O que resta é só o impossível sem pagar,
+nomeado com fonte em `docs/DESKTOP.md`: Authenticode e
+notarização. Sem prazo escondido e sem PARCIAL disfarçado.
