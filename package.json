@@ -24,7 +24,7 @@
     ],
     "linux": {
       "category": "Office",
-      "description": "Fechamento local de estoques e créditos de PIS/Cofins na virada para a CBS, com inventário, prova documental e relatório imprimível.",
+      "description": "Fechamento local de estoques e cr\u00e9ditos de PIS/Cofins na virada para a CBS, com invent\u00e1rio, prova documental e relat\u00f3rio imprim\u00edvel.",
       "icon": "build/icon.png",
       "syncDesktopName": true,
       "target": [
@@ -32,7 +32,7 @@
         "deb"
       ]
     },
-    "productName": "Estoque e Crédito 2027",
+    "productName": "Estoque e Cr\u00e9dito 2027",
     "publish": {
       "provider": "github",
       "owner": "ManoelVictorD",
@@ -82,8 +82,8 @@
     "react-dom": "19.2.1",
     "zod": "4.6.7"
   },
-  "description": "Fechamento de estoques e créditos de PIS/Cofins na virada para a CBS em 01/01/2027: inventário por regime, crédito aproveitável estimado com prova documental, cenários e relatório imprimível, 100% local, grátis, em pt-BR.",
-  "desktopName": "Estoque e Crédito 2027",
+  "description": "Fechamento de estoques e cr\u00e9ditos de PIS/Cofins na virada para a CBS em 01/01/2027: invent\u00e1rio por regime, cr\u00e9dito aproveit\u00e1vel estimado com prova documental, cen\u00e1rios e relat\u00f3rio imprim\u00edvel, 100% local, gr\u00e1tis, em pt-BR.",
+  "desktopName": "Estoque e Cr\u00e9dito 2027",
   "devDependencies": {
     "@eslint/js": "9.39.2",
     "@stryker-mutator/core": "10.1.1",
@@ -123,7 +123,9 @@
     "minimatch": "^11.0.8",
     "qs": "^6.16.1",
     "tar": "^8.1.7",
-    "tinypool": "2.2.0"
+    "tinypool": "2.2.0",
+    "plist": "^5.2.2",
+    "semver": "^7.8.6"
   },
   "private": true,
   "scripts": {
