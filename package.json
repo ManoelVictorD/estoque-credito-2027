@@ -32,7 +32,7 @@
         "deb"
       ]
     },
-    "productName": "Estoque e Cr\u00e9dito 2027",
+    "productName": "Estoque e Credito 2027",
     "publish": {
       "provider": "github",
       "owner": "ManoelVictorD",
@@ -53,6 +53,8 @@
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Estoque e Cr\u00e9dito 2027",
+      "uninstallDisplayName": "Estoque e Cr\u00e9dito 2027 ${version}",
       "artifactName": "${name}-${version}-setup.${ext}"
     },
     "portable": {
@@ -70,9 +72,13 @@
       "notarize": false,
       "entitlements": "build/entitlements.mac.plist",
       "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "CFBundleDisplayName": "Estoque e Cr\u00e9dito 2027"
+      },
       "artifactName": "${name}-${version}-${arch}.${ext}"
     },
     "dmg": {
+      "title": "Estoque e Cr\u00e9dito 2027 ${version}",
       "artifactName": "${name}-${version}-${arch}.${ext}"
     }
   },
