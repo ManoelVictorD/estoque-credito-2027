@@ -85,7 +85,7 @@
   "dependencies": {
     "electron-updater": "6.8.11",
     "react": "19.2.1",
-    "react-dom": "19.2.1",
+    "react-dom": "19.3.1",
     "zod": "4.6.7"
   },
   "description": "Fechamento de estoques e cr\u00e9ditos de PIS/Cofins na virada para a CBS em 01/01/2027: invent\u00e1rio por regime, cr\u00e9dito aproveit\u00e1vel estimado com prova documental, cen\u00e1rios e relat\u00f3rio imprim\u00edvel, 100% local, gr\u00e1tis, em pt-BR.",
@@ -99,7 +99,7 @@
     "@testing-library/react": "16.3.0",
     "@types/node": "24.10.1",
     "@types/react": "19.2.7",
-    "@types/react-dom": "19.2.3",
+    "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "5.1.2",
     "@vitest/coverage-v8": "4.1.12",
     "axe-core": "4.14.1",
