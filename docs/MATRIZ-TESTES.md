@@ -20,7 +20,7 @@ AUD-01 a AUD-09 (`docs/AUDITORIA-NASCIMENTO.md`).
 | 9 | Performance | Budget em `scripts/elevacao-ui.mjs`: medido 322.135 bytes, teto ratchet 355.000 bytes, load até 8.000 ms |
 | 10 | Carga | N/A: sem servidor próprio; demo estática e cálculo local de usuário único |
 | 11 | Estresse | CSV até 500 linhas com erro por linha, JSON até 5 MB, tetos de centavos, bp e quantidade |
-| 12 | Soak | GAP nomeado: sem teste de longa duração do desktop, dono Pôti, prazo 2026-12-26 |
+| 12 | Soak | Teste executando no CI a cada push: `src/lib/__tests__/soak.test.ts` na suíte `npm run test:coverage`, sessão declarada de 20 segundos (SOAK_MS ajusta de 5 a 50 segundos em corrida manual) refazendo calcular com 500 itens, cenários, exportar e reimportar CSV, validar o estado JSON pelo schema do IPC e gerar relatório, com tetos declarados de crescimento de heap de 64 MB entre o primeiro e o último quarto da sessão, RSS de 512 MB, crescimento de handles ativos de no máximo 5 e nenhum processo filho; resultado numérico idêntico em todo ciclo. Corrida local de 2026-12-22 verde em 20.034 ms de teste |
 | 13 | Spike | N/A: sem servidor para pico; hospedagem estática absorve a demo |
 | 14 | Segurança SAST | CodeQL security-extended, Semgrep e Trivy bloqueantes, ESLint e tsc estrito |
 | 15 | Segurança DAST | ZAP baseline contra a demo publicada, gate em HIGH |
