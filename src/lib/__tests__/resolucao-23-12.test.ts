@@ -28,7 +28,9 @@ describe('integração: canais IPC reais do main', () => {
   it('remetente legítimo executa e hostil não executa nenhum handler', async () => {
     const estado = estadoExemplo();
     const carregar = vi.fn(async () => estado);
-    const salvar = vi.fn(async () => true);
+    const salvar = vi.fn(
+      async (...argumentos: [EventoIpc, unknown]) => argumentos.length === 2,
+    );
     const info = vi.fn(async () => ({ version: '1.0.0', platform: 'linux' }));
     const base = {
       urlPropria: () => URL_APP,
