@@ -77,8 +77,10 @@ jobs:
         # continua igual: build dmg e zip, assinatura ad-hoc, fuses e
         # fumaça com o app aberto. Voltar para macos-latest quando a
         # capacidade arm64 normalizar, previsão do GitHub para
-        # janeiro e fevereiro de 2027.
-        os: [ubuntu-latest, windows-latest, macos-26-intel]
+        # janeiro e fevereiro de 2027. O rotulo e o 15 Intel porque o
+        # dmgbuild do electron-builder quebra no 26 Intel com
+        # struct.error de cnid acima de 2^32, provado em duas runs.
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
