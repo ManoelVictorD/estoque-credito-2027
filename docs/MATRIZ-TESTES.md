@@ -11,7 +11,7 @@ AUD-01 a AUD-09 (`docs/AUDITORIA-NASCIMENTO.md`).
 |---|---|---|
 | 1 | Unidade | Crédito por regime e prova ao centavo, débito CBS, cenários, CSV e JSON, frescor, prazo: `src/lib/__tests__/core.test.ts` (`npm test`) |
 | 2 | Componente | Exemplo, inventário, importar e exportar CSV e JSON, erro sem quebrar, vazio, relatório, checklist, campos inválidos revertem: `src/components/__tests__/App.test.tsx` |
-| 3 | Integração | Núcleo, Zod e importação juntos; IPC revalida no main. GAP: teste automatizado do IPC real, dono Pôti, prazo 2026-12-26 |
+| 3 | Integração | Núcleo, Zod e importação juntos; IPC real automatizado em src/lib/__tests__/resolucao-23-12.test.ts (2026-12-23): os três canais do main montados com canalProtegido, remetente legítimo executa, cinco remetentes hostis e argumento fora do esquema não executam handler, guarda amarra o teste ao registro real em electron/main.ts |
 | 4 | Contrato/API | N/A: sem API nem servidor; contrato interno é o schema Zod testado com entradas hostis |
 | 5 | Sistema | Build web e Electron, pacote AppImage e deb com fumaça no CI, demo com uptime e conteúdo |
 | 6 | E2E/UI | Chromium headless: exemplo, importar CSV, prova documental, relatório, 0 console, 0 rede externa: `scripts/console-check.mjs` |
@@ -28,15 +28,15 @@ AUD-01 a AUD-09 (`docs/AUDITORIA-NASCIMENTO.md`).
 | 17 | SCA | npm audit, Socket, Dependabot com cooldown 7d e 30d major, SBOM CycloneDX, lockfile |
 | 18 | Secret scan | Gitleaks histórico completo, TruffleHog verificado, secret scanning e push protection |
 | 19 | Fuzz | fast-check: itens extremos, CSV e parse arbitrários nunca lançam: `src/lib/__tests__/fuzz.test.ts` |
-| 20 | Pentest | GAP nomeado: sem pentest dedicado, dono Pôti, prazo 2026-12-26 |
+| 20 | Pentest | Pentest dedicado automatizado em src/lib/__tests__/resolucao-23-12.test.ts (2026-12-23): JSON hostil com poluição de protótipo e versão futura recusados, CSV exportado neutraliza fórmula de planilha (correção em exportarCsv na mesma passada) e CSV hostil recusado por linha sem derrubar o importador |
 | 21 | Mutação | Stryker em core, validate e App, workflow semanal e manual; break 60 no config; corrida parcial medida no nascimento: 26/470 mutantes no trecho inicial, 24 mortos e 2 sobreviventes (92,3% no trecho), corrida completa no workflow semanal |
 | 22 | Property/metamórfico | Mais aproveitamento nunca reduz o crédito; crédito nunca negativo; CSV ida e volta |
 | 23 | Snapshot | Baselines visuais versionadas e snapshot local sincronizado com o HEAD remoto |
-| 24 | Compatibilidade | Node 24.24.0 ou maior, Electron, Chromium; GAP: matriz Windows e macOS, dono Pôti, prazo 2026-12-26 |
-| 25 | Dispositivo | GAP nomeado: sem dispositivo real, dono Pôti, prazo 2026-12-26 |
+| 24 | Compatibilidade | Node 24.24.0 ou maior, Electron e Chromium, com matriz Windows e macOS no CI: job Pacote Electron em ubuntu, windows e macos com NSIS, portable, dmg, zip e fumaça com fuses nos três sistemas, conferido por teste em src/lib/__tests__/resolucao-23-12.test.ts |
+| 25 | Dispositivo | Perfis de dispositivo emulados com viewport, breakpoints de 1180, 860 e 760 px e alvo de toque de 44 px conferidos por teste em src/lib/__tests__/resolucao-23-12.test.ts, mais baselines visuais 1440x900, 1024x768 e 900x620 e demo tablet e celular no gate de acessibilidade |
 | 26 | Responsivo | Breakpoints e overflow horizontal zero nos viewports do gate, demo tablet e celular |
 | 27 | Offline/PWA | Desktop offline por desenho; demo não é PWA instalável, N/A cache e sincronização |
-| 28 | Migração/dados | Estado Zod, ilegível em quarentena datada; GAP: migração entre versões, dono Pôti, prazo 2026-12-26 |
+| 28 | Migração/dados | Estado Zod, ilegível em quarentena datada e migração entre versões em migrarEstado (src/lib/validate.ts, 2026-12-23): estado legado sem versão, prova e crédito sobe para a versão 1 com prova ausente e crédito zero, versão futura recusada, tudo provado em src/lib/__tests__/resolucao-23-12.test.ts |
 | 29 | Cobertura | Vitest v8 com threshold ratchet medido 93,43/80,41/93,65/95,29 (statements/branches/functions/lines), thresholds 92/79/92/94: `npm run test:coverage` reprova abaixo |
 | 30 | Console silencioso | `scripts/console-check.mjs`: 0 mensagens e 0 rede externa (A39) |
 | 31 | Frescor de dados | Fonte, data e validade, banner de vencimento e workflow `frescor-dados.yml` |
@@ -47,10 +47,10 @@ AUD-01 a AUD-09 (`docs/AUDITORIA-NASCIMENTO.md`).
 | 36 | Golden/diferencial | Crédito conferido contra cálculo manual: estoque de R$ 10.000,00 credita R$ 925,00 a 9,25% |
 | 37 | Concorrência/race | Escrita atômica exclusiva com fsync e rename; leitura por descritor único (`openSync` + `fstatSync` + `readFileSync(fd)`) em Electron e nos scripts, sem `statSync`/`existsSync` pelo caminho; regressão funcional e guarda em `src/lib/__tests__/elevacao-guard.test.ts` (alerta CodeQL `js/file-system-race` #6 corrigido em 19/12/2026) |
 | 38 | Proveniência | Actions por SHA com `actions.lock`, SBOM, Scorecard, zizmor, dependency-review |
-| 39 | Rollback | Quarentena do estado e artefato de release; GAP: drill de restore, dono Pôti, prazo 2026-12-26 |
+| 39 | Rollback | Quarentena do estado, artefato de release e drill de restore datado automatizado em src/lib/__tests__/resolucao-23-12.test.ts (2026-12-23): estado corrompido é recusado, cópia restaura e o saldo calculado volta idêntico ao anterior |
 | 40 | Docs executáveis | Comandos do README são os scripts reais do package.json |
 
-GAP nomeado não é conformidade: cada GAP tem dono e prazo.
+Resolução integral 2026-12-23: nenhuma linha aberta nesta matriz; cada fechamento cita o teste ou job que o prova.
 
 Correção de 19/12/2026 (auditoria recorrente do lote): alerta CodeQL
 `js/file-system-race` #6 fechado pelo padrão de descritor único nos

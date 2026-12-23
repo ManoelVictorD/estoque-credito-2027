@@ -209,10 +209,17 @@ export function importarCsv(texto: string): { itens: ItemEstoque[]; erros: strin
 
 export function exportarCsv(estado: Estado): string {
   const reais = (c: number) => (c / 100).toFixed(2).replace('.', ',');
+  // Célula de texto nunca vira fórmula de planilha: prefixo de apóstrofo
+  // em valor que começa com =, +, -, @, tab ou retorno (pentest
+  // dedicado de 2026-12-23).
+  const celula = (texto: string) => {
+    const limpo = texto.replace(/;/g, ',');
+    return /^[=+\-@\t\r]/.test(limpo) ? `'${limpo}` : limpo;
+  };
   const linhas = ['sku;descricao;quantidade;custo_unitario;regime;credito_acumulado;prova'];
   for (const item of estado.itens) {
     linhas.push([
-      item.sku.replace(/;/g, ','), item.descricao.replace(/;/g, ','),
+      celula(item.sku), celula(item.descricao),
       String(item.quantidade), reais(item.custoUnitarioCentavos), item.regime,
       reais(item.creditoAcumuladoCentavos), item.prova,
     ].join(';'));
