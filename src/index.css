@@ -199,3 +199,38 @@ td input { min-height: 38px; padding: 5px 8px; text-align: right; font-family: v
 .linha-credito strong { color: var(--garrafa); font-family: var(--fonte-numero); }
 fieldset { min-width: 0; }
 label, legend, .cartao h2, .barra-linha > span { overflow-wrap: anywhere; }
+
+/* Cores forcadas (ESP-16): veredito, aviso vencido e barras de
+   estoque, debito e credito nao dependem so de cor; entram borda,
+   padrao de linha e peso de fonte. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  .acoes button { background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  .campo input, .campo select, .checklist input[type='text'] {
+    background: Field; color: FieldText; border: 1px solid ButtonText; }
+  .checklist input[type='checkbox'] { accent-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .skip-link { background: Canvas; color: LinkText;
+    border: 1px solid CanvasText; }
+  .cartao, .item-estoque, .relatorio { background: Canvas;
+    color: CanvasText; border: 1px solid CanvasText; box-shadow: none; }
+  .aviso { border: 1px solid CanvasText; }
+  .aviso.vencido { border: 2px solid Highlight; font-weight: bold; }
+  .veredito { border: 1px solid CanvasText; }
+  .veredito.negativo { border: 2px solid Highlight; font-weight: bold; }
+  .veredito.positivo { border: 2px dashed CanvasText; }
+  .barra-trilho { background: Canvas; border: 1px solid CanvasText; }
+  .barra.estoque { background: Highlight; }
+  .barra.debito { background: CanvasText; }
+  .barra.credito { background: GrayText; }
+  .medidor { border: 1px solid CanvasText; }
+  .medidor .marcador { background: Highlight; }
+  .medidor .virada { border: 2px solid CanvasText; }
+  .checklist .feito { font-weight: bold; text-decoration: line-through; }
+  .erro { font-weight: bold; text-decoration: underline; }
+  .sucesso { border: 1px solid CanvasText; font-weight: bold; }
+  .vazio, .esqueleto-cartao { border: 1px dashed CanvasText; }
+  ::selection { background: Highlight; color: HighlightText; }
+}
