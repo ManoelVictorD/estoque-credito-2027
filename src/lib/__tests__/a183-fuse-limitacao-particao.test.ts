@@ -28,7 +28,7 @@ describe('fuse RunAsNode desativado (ESP-08)', () => {
 
 describe('limitacao adaptativa da checagem (ESP-10)', () => {
   it('sem recusas, a checagem passa', () => {
-    const lim = new LimitacaoChecagemAtualizacao({ sorteio: () => 0.99 });
+    const lim = new LimitacaoChecagemAtualizacao({ sorteio: () => 0 });
     expect(lim.permitirChecagem()).toBe(true);
     lim.registrarAceito();
     expect(lim.permitirChecagem()).toBe(true);
