@@ -14,6 +14,7 @@ import {
   permissaoConcedida, urlSemFragmento,
 } from '../src/lib/ipcSeguranca';
 import { estadoSchema } from '../src/lib/validate';
+import { LimitacaoChecagemAtualizacao } from '../src/lib/limitacaoAtualizacao';
 
 // Relatório de falha local (A128, ESP-08): o minidump fica no disco do
 // usuário, na pasta de dados do app. uploadToServer false significa
@@ -94,16 +95,23 @@ function registrarPermissoesNegadasPorPadrao(): void {
 // pela instalação manual da Release. Sem Release publicada ou sem
 // rede, a checagem falha em silêncio para o usuário e o app segue
 // funcionando local, sem dado do estado na requisição.
+const limitacaoChecagem = new LimitacaoChecagemAtualizacao();
+
 function verificarAtualizacoes(): void {
   if (!app.isPackaged) return;
+  // Limitacao adaptativa (A183, ESP-10): sob recusa do servico de
+  // Releases, a checagem e recusada localmente, sem chegar a rede.
+  if (!limitacaoChecagem.permitirChecagem()) return;
   autoUpdater.autoDownload = true;
   autoUpdater.autoInstallOnAppQuit = true;
   autoUpdater.on('error', () => {
-    // Sem atualização disponível ou sem rede: nada a fazer nesta abertura.
+    limitacaoChecagem.registrarRecusado();
   });
-  void autoUpdater.checkForUpdatesAndNotify().catch(() => {
-    // Mesmo tratamento do evento de erro acima.
-  });
+  void autoUpdater.checkForUpdatesAndNotify()
+    .then(() => limitacaoChecagem.registrarAceito())
+    .catch(() => {
+      // Mesmo tratamento do evento de erro acima.
+    });
 }
 
 function caminhoEstado(): string {

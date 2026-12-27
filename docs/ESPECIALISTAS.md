@@ -58,3 +58,38 @@ keyless verificada, SBOM por SO e proveniência, macOS com
 assinatura ad-hoc. O que resta é só o impossível sem pagar,
 nomeado com fonte em `docs/DESKTOP.md`: Authenticode e
 notarização. Sem prazo escondido e sem PARCIAL disfarçado.
+
+## Passada ESP-08 a ESP-14 de 2026-12-27 (baseline A183)
+
+Base conferida: 30803cf. Fechamento de estoque e crédito de PIS e
+Cofins na virada para a CBS, aplicativo desktop local com demo web do
+mesmo núcleo e inventário que não sai da máquina.
+
+- ESP-08 fuse RunAsNode desativado: PASSA. O empacotamento declara
+  electronFuses com runAsNode falso, ao lado de
+  enableNodeOptionsEnvironmentVariable e enableNodeCliInspectArguments
+  falsos e onlyLoadAppFromAsar verdadeiro, então a variável
+  ELECTRON_RUN_AS_NODE é ignorada pelo binário entregue e o executável
+  não vira interpretador Node para quem o invocar. Trava executável em
+  src/lib/__tests__/a183-fuse-limitacao-particao.test.ts lê o
+  package.json e o main a cada CI.
+- ESP-09 IoT: N/A. Sem firmware, sensor ou aparelho; a entrada é o
+  inventário digitado ou importado de CSV local.
+- ESP-10 limitação adaptativa no cliente: PASSA. A checagem de
+  Release no GitHub pelo electron-updater conta tentativas e aceites
+  em janela de 6 horas, K igual a 2, e é recusada localmente sem rede
+  sob recusa do serviço, em src/lib/limitacaoAtualizacao.ts ligado no
+  verificarAtualizacoes do main. Adiar a checagem não atrasa o
+  fechamento, que é local.
+- ESP-11 WebSocket com origem estranha: N/A. A comunicação interna é
+  IPC do Electron com canal protegido e protocolo próprio do app;
+  não há WebSocket autenticado para testar origem.
+- ESP-12 teste decidido antes da entrega (SSDF PW.8): PASSA. Tipos
+  pelo ponto cego da revisão: trava de configuração do empacotamento,
+  partição do crédito por regime e prova, fuzz de importação de CSV e
+  mutação com Stryker já no CI. Achado triado: nenhum regime gera
+  crédito fora do não cumulativo, provado partição a partição.
+- ESP-13 governança em privacidade (LGPD, art. 50): PASSA, programa
+  em PRIVACY.md sobre inventário, empresa e relatório imprimível.
+- ESP-14 partição de equivalência (ISTQB 4.2.1): PASSA, 7 de 7
+  partições do calcular, incluindo prova ausente e estoque vazio.
