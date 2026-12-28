@@ -93,3 +93,20 @@ mesmo núcleo e inventário que não sai da máquina.
   em PRIVACY.md sobre inventário, empresa e relatório imprimível.
 - ESP-14 partição de equivalência (ISTQB 4.2.1): PASSA, 7 de 7
   partições do calcular, incluindo prova ausente e estoque vazio.
+
+## ESP-15 a ESP-21 (2026-12-28)
+
+Matriz conferida no código e aplicada nesta passada. ESP-15 N/A:
+números e tabelas do fechamento, sem imagem de conteúdo na interface e sem candidato honesto de srcset. ESP-16 PASSA: tela única do fechamento com título descritivo no index.html; inventário, fechamento e parâmetros vivem na mesma vista. ESP-17 PASSA:
+varredura limpa de captura vazia, com o arquivo ilegível do check-links agora declarado no lugar. ESP-18 PASSA: .env.example novo com CHROME_PATH, CHROMIUM_EXECUTABLE, CI e SOAK_MS do teste de fôlego, sem valor real. ESP-19 PASSA: Revisão de dependência restrita a pull request no ci.yml, reprovando severidade alta, ação fixada por SHA completo. ESP-20 PASSA: Critério de chamar uma pessoa registrado no docs/SLO.md, com os três elementos exigidos juntos: urgência, ação possível e impacto visível. ESP-21 N/A:
+cálculo por tabela e regra de aproveitamento de crédito, sem treino nem modelo servido.
+
+| Prática | Resultado |
+| --- | --- |
+| ESP-15 imagem responsiva | N/A |
+| ESP-16 título por página ou vista | PASSA |
+| ESP-17 exceção nunca ignorada | PASSA |
+| ESP-18 ambiente documentado | PASSA |
+| ESP-19 revisão de dependência no PR | PASSA |
+| ESP-20 alerta acionável | PASSA |
+| ESP-21 esquema de dados de modelo | N/A |

@@ -15,3 +15,14 @@ tentados mais 1). Serviço recusando por sobrecarga faz a checagem
 seguinte ser recusada no próprio processo, sem pacote na rede, e a
 abertura seguinte depois da janela tenta de novo. O fechamento de
 estoque e crédito não depende dessa checagem para nada.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-28)
+
+O critério de chamado humano junta urgência, ação possível e
+impacto visível. Urgência, aqui, é o fechamento de estoques e
+créditos da virada para a CBS sendo calculado com alíquota ou regra
+de aproveitamento errada perto do prazo de apuração; ação possível
+é corrigir a tabela, republicar ou orientar a não fechar por esta
+tela; impacto visível é o crédito saindo maior ou menor do que a
+regra permite, ou o aplicativo sem abrir. Teste de fôlego lento e
+conferência visual reprovada são rotina registrada, não chamado.
